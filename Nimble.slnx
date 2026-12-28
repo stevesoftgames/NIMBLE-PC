@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Nimble.Core/Nimble.Core.csproj" />
+  <Project Path="src/Nimble.Desktop/Nimble.Desktop.csproj" />
+  <Project Path="tests/Nimble.Checks/Nimble.Checks.csproj" />
+</Solution>
