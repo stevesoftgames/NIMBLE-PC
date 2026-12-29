@@ -22,6 +22,7 @@ internal static class Program
             return;
         }
         RecoveryChecks.Run();
+        StartupChecks.Run();
         Check(Diagnostics.Combine(Signal.Absent, Signal.Present, Signal.Unknown) == Signal.Present, "managed");
         Check(Diagnostics.Combine(Signal.Absent, Signal.Unknown) == Signal.Unknown, "partial");
         Check(Diagnostics.Combine(Signal.Absent, Signal.Absent) == Signal.Absent, "absent");
@@ -92,7 +93,10 @@ internal static class Program
         Click("Theme");
         Check(Equals(ButtonFor("Theme").Content, "Dark theme"), "theme");
         if (args.Contains("--render")) Render("light");
+        var startup = Find<Expander>("StartupPanel");
+        Check(startup.Visibility == Visibility.Collapsed, "simple mode startup hidden");
         Click("Advanced");
+        Check(startup.Visibility == Visibility.Visible, "advanced startup panel");
         window.Measure(new Size(530, 440));
         window.Arrange(new Rect(0, 0, 530, 440));
         Check(Find<Expander>("DiagnosticsPanel").Header is string && ButtonFor("MeasureButton").Focusable,
@@ -120,6 +124,7 @@ internal static class Program
             var tick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
             var measurements = Find<TextBlock>("Measurements");
             var panel = Find<Expander>("DiagnosticsPanel");
+            startup.IsExpanded = true;
             panel.IsExpanded = true;
             Click("MeasureButton");
             tick.Tick += (_, _) =>
@@ -131,6 +136,11 @@ internal static class Program
             tick.Start();
             Dispatcher.PushFrame(frame);
             tick.Stop();
+            var rows = Find<ItemsControl>("StartupRows");
+            Check(rows.ItemsSource is StartupEntry[], "startup inventory completed");
+            Console.WriteLine($"PASS read-only startup panel ({rows.Items.Count} entries, names omitted)");
+            Click("Simple");
+            Check(!startup.IsExpanded && startup.Visibility == Visibility.Collapsed, "startup view closed");
             Check(Find<TextBlock>("Report").Text.Contains("blocked"), "WPF report");
             Check(measurements.Text.Contains("First") && measurements.Text.Contains("Latest"), "WPF comparison");
             Console.WriteLine("PASS expanded report and repeat WPF measurement");

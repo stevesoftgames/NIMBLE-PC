@@ -22,3 +22,11 @@ Drive health comes from Windows MSFT_PhysicalDisk. The list uses display order, 
 
 ## Trying undo
 In Simple mode the raised mint button previews keeping two fictional apps closed at startup. Undo preview restores both. In Advanced you can choose either app and undo them separately. Closing the window discards demo state. Only the automated recovery tests write simulated backups, inside a temporary fixture folder.
+
+## Read-only startup inventory
+Choose **Advanced**, then expand **Your PC > Startup apps**. Reopen it to refresh. It lists names from current-user and machine Run keys, the 32-bit machine Run view, sign-in policy Run keys and both local Startup folders. Each row identifies its source. The account and policy labels indicate where an entry was found, not verified authorship.
+
+These are registrations, not necessarily active or unique apps. Disabled entries can appear. This view excludes RunOnce, packaged startup tasks, scheduled tasks and services. It does not inspect launch commands, resolve shortcuts, verify publishers, change startup settings or recommend disabling anything. Names remain in memory. Each location is limited to 100 rows, and inaccessible locations are reported. The large button still affects only Music and Chat samples.
+
+## Recovery checks
+The desktop preview uses memory only. The test suite uses temporary current-user folders for simulated journals and exits child processes mid-transaction to test restart behavior. Run Preview.cmd --check for the offline checks. See DEVELOPMENT_STATUS.md for the optional live diagnostics test.

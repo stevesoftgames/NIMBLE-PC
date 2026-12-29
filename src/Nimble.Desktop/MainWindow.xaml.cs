@@ -13,6 +13,25 @@ public partial class MainWindow : Window
     private readonly CancellationTokenSource lifetime = new();
     private Baseline? first;
     private Task<string>? scan;
+    private Task<StartupInventory>? startupScan;
+
+    private async void ShowStartup(object sender, RoutedEventArgs e)
+    {
+        if (startupScan is { IsCompleted: false }) return;
+        StartupSummary.Text = "Checking sign-in locations…";
+        StartupRows.ItemsSource = null;
+        StartupSummary.BringIntoView();
+        startupScan = Task.Run(StartupInventory.Scan);
+        try
+        {
+            var inventory = await startupScan.WaitAsync(TimeSpan.FromSeconds(10), lifetime.Token);
+            StartupSummary.Text = inventory.Summary;
+            StartupRows.ItemsSource = inventory.Entries;
+        }
+        catch (OperationCanceledException) { return; }
+        catch (Exception) { StartupSummary.Text = "Startup information unavailable. Reopen this section to retry."; }
+        if (StartupPanel.IsExpanded && advanced) StartupSummary.BringIntoView();
+    }
 
     protected override void OnClosed(EventArgs e)
     {
@@ -109,6 +128,8 @@ public partial class MainWindow : Window
         advanced = sender == Advanced;
         HighlightMode();
         Options.Visibility = advanced ? Visibility.Visible : Visibility.Collapsed;
+        StartupPanel.Visibility = Options.Visibility;
+        if (!advanced) StartupPanel.IsExpanded = false;
         Inform(advanced ? "Choose one or both sample apps." : "Preview keeping Music and Chat closed at startup.");
     }
 

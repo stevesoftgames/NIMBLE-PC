@@ -34,3 +34,10 @@ Next work is Phase 3 hardening. Test actual child process termination in an isol
 Preview.cmd --check passed in Release. Each apply, resume or undo owns an exclusive lease. The test store uses a private current-user Windows ACL, exclusive file handle, flushed replacements and versioned JSON with strict field checks, bounded reads and a SHA-256 corruption check. Invalid data blocks recovery and stays intact. Readback now verifies the attempted write count.
 
 Separate child processes exit after a sample write during apply and individual undo. A new process context reopens the fixtures and repeats recovery. Tests cover access rules, competing handles, truncation, invalid journals and existing rollback cases. No durable data from real apps is stored. The digest does not authenticate a malicious writer. Physical power loss, live provider races and Windows changes remain outside this simulation. Future live adapters need separate VM validation.
+
+## Phase 4 read-only milestone complete
+Advanced > Your PC > Startup apps scans seven common sign-in sources asynchronously on expansion. The list uses names and source labels only and is independent of the fictional preview. No commands, arguments or shortcut targets are read. Duplicate registrations are preserved. Names are bounded and control characters filtered. Folder scans skip subdirectories, desktop.ini and reparse-point files. Disabled entries can appear. This is not exhaustive startup or dependency detection.
+
+Preview.cmd --check passed in Release with zero warnings or errors. Tests include locked shortcut fixtures, denied and missing paths, long and misleading names, duplicate registrations, empty results and truncation. The --probe --render integration run passed with 15 registrations displayed in the WPF control, both drives readable, repeated baseline measurement and return to Simple mode. No startup names were logged. No Windows settings were changed.
+
+Next work is read-only status, ownership and dependency evidence, with managed-device fixtures. Keep real actions disabled until independent VM testing, backups and consent gates are complete.

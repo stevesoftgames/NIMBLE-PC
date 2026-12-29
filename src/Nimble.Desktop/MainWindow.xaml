@@ -153,6 +153,25 @@
     <StackPanel>
      <TextBlock FontWeight="SemiBold" Margin="0,0,0,5">Your PC</TextBlock>
      <TextBlock x:Name="Details" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" LineHeight="22"/>
+     <Expander x:Name="StartupPanel" Header="Startup apps · Read only" Margin="0,10,0,0"
+               Foreground="{DynamicResource Ink}" Visibility="Collapsed" Expanded="ShowStartup">
+      <StackPanel Margin="0,10,0,0">
+       <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Muted}"
+                  Text="These names come from common sign-in locations. Disabled items may appear. The preview only affects sample apps."/>
+       <TextBlock x:Name="StartupSummary" Margin="0,10" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+       <ItemsControl x:Name="StartupRows" AutomationProperties.Name="Startup entries">
+        <ItemsControl.ItemTemplate>
+         <DataTemplate>
+          <Grid Margin="0,4">
+           <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+           <TextBlock Text="{Binding Name}" TextWrapping="Wrap" Margin="0,0,12,0" Foreground="{DynamicResource Ink}"/>
+           <TextBlock Grid.Column="1" Text="{Binding Source}" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+          </Grid>
+         </DataTemplate>
+        </ItemsControl.ItemTemplate>
+       </ItemsControl>
+      </StackPanel>
+     </Expander>
      <Expander x:Name="DiagnosticsPanel" Header="PC checks and performance" Margin="0,10,0,0"
                Foreground="{DynamicResource Ink}" Expanded="ShowChecks">
       <StackPanel Margin="0,12,0,0">
