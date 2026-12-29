@@ -7,6 +7,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
+    <Resource Include="Assets/*.png" />
     <ProjectReference Include="../Nimble.Core/Nimble.Core.csproj" />
   </ItemGroup>
 </Project>

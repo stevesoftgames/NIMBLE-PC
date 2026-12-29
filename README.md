@@ -14,3 +14,8 @@ Double-click Preview.cmd to build, check and open the preview. Use Preview.cmd -
 
 For the local SDK substitute .\.tools\dotnet.exe for dotnet.
 
+
+## Read-only diagnostics
+Open **Your PC > PC checks and performance**. Review hardware, physical drive health, feature package hints and selected management indicators. Choose **Measure for 5 seconds** twice under similar conditions to compare system CPU and memory use. The first and latest samples stay in memory. This is a snapshot of activity, not a performance score.
+
+Drive health comes from Windows MSFT_PhysicalDisk. The list uses display order, not Windows disk IDs. Free space refers to the Windows volume. Unknowns remain unverified. No policy check authorizes changes.

@@ -11,3 +11,10 @@ Build environment uses a repository-local, SHA-512 verified .NET 10.0.405 x64 SD
 
 ## Next
 Phase 2 readiness probes, managed and unknown cases, storage health and UI validation. Keep real changes disabled. No installer or release yet.
+
+## Phase 2 results
+- Added local hardware, graphics and storage queries, usable RAM fallback, Widgets and Copilot package hints, domain membership and selected user, computer and device policy indicators. Checks cover background apps, Widgets, Copilot, Recall and promotions. Coverage is partial. Package presence does not prove usability. No execution permission can result.
+- Five one-second intervals use system CPU time deltas and six physical memory readings. Invalid data, multiple CPU groups and long interruptions return unavailable. No background sampler. Original Stevesoft wordmark and symbol are embedded resources.
+- Preview.cmd --check passed Release with zero warnings or errors. Optional test executable switches --probe and --render exercise live read-only providers, repeated WPF samples and local theme previews respectively. Run after build using .tools\dotnet.exe tests\Nimble.Checks\bin\Release\net10.0-windows\win-x64\Nimble.Checks.dll with the desired switch.
+- Confirmed sandbox denial fallback and successful host reads for graphics, computer and two drives. Both WPF samples passed. Reviewed both themes offscreen. Physical high-DPI, assistive technology and managed fleet validation remain open. No settings changed.
+- Next up is isolated transaction recovery.

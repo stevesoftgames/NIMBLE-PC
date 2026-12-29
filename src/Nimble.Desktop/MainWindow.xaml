@@ -5,6 +5,7 @@
  WindowStartupLocation="CenterScreen" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="15"
  Background="{DynamicResource Canvas}" Foreground="{DynamicResource Ink}">
  <Window.Resources>
+  <BitmapImage x:Key="Symbol" UriSource="/Nimble.Desktop;component/Assets/Symbol.png" DecodePixelWidth="144"/>
   <Style TargetType="Button">
    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
    <Setter Property="Background" Value="{DynamicResource Panel}"/>
@@ -33,14 +34,35 @@
    <Setter Property="VerticalContentAlignment" Value="Center"/>
   </Style>
  </Window.Resources>
+ <Grid>
+ <Rectangle x:Name="Pattern" IsHitTestVisible="False">
+  <Rectangle.Fill>
+   <DrawingBrush TileMode="Tile" ViewportUnits="Absolute" Viewport="0,0,148,184"
+                 ViewboxUnits="Absolute" Viewbox="0,0,148,184">
+    <DrawingBrush.Drawing>
+     <DrawingGroup>
+      <ImageDrawing ImageSource="{StaticResource Symbol}" Rect="4,6,74,74"/>
+      <ImageDrawing ImageSource="{StaticResource Symbol}" Rect="76,98,74,74"/>
+     </DrawingGroup>
+    </DrawingBrush.Drawing>
+   </DrawingBrush>
+  </Rectangle.Fill>
+ </Rectangle>
  <ScrollViewer VerticalScrollBarVisibility="Auto">
   <Grid Margin="32,26">
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <DockPanel>
     <Button DockPanel.Dock="Right" x:Name="Theme" Click="SwitchTheme"/>
-    <StackPanel>
-     <TextBlock FontWeight="Bold" FontSize="21">NIMBLE-PC</TextBlock>
-     <TextBlock Foreground="{DynamicResource Muted}" FontSize="13">by Stevesoft</TextBlock>
+    <StackPanel Orientation="Horizontal">
+     <TextBlock VerticalAlignment="Center" FontWeight="Bold" FontSize="21">NIMBLE-PC</TextBlock>
+     <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Muted}" Margin="9,0" FontSize="13">by</TextBlock>
+     <Border Background="#101319" CornerRadius="9">
+      <Image x:Name="Logo" Width="115" AutomationProperties.Name="Stevesoft" RenderOptions.BitmapScalingMode="HighQuality">
+       <Image.Source>
+        <BitmapImage UriSource="/Nimble.Desktop;component/Assets/Stevesoft.png" DecodePixelWidth="345"/>
+       </Image.Source>
+      </Image>
+     </Border>
     </StackPanel>
    </DockPanel>
    <StackPanel Grid.Row="1" Margin="0,32" VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -69,8 +91,20 @@
     <StackPanel>
      <TextBlock FontWeight="SemiBold" Margin="0,0,0,5">Your PC</TextBlock>
      <TextBlock x:Name="Details" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" LineHeight="22"/>
+     <Expander x:Name="DiagnosticsPanel" Header="PC checks and performance" Margin="0,10,0,0"
+               Foreground="{DynamicResource Ink}" Expanded="ShowChecks">
+      <StackPanel Margin="0,12,0,0">
+       <TextBlock x:Name="Report" TextWrapping="Wrap" LineHeight="23" AutomationProperties.LiveSetting="Polite"/>
+       <TextBlock Margin="0,18,0,4" FontWeight="SemiBold">Performance baseline</TextBlock>
+       <TextBlock Foreground="{DynamicResource Muted}" TextWrapping="Wrap">Keep the same apps open and leave your PC idle for 5 seconds. Results last until you close NIMBLE-PC.</TextBlock>
+       <Button x:Name="MeasureButton" Content="Measure for 5 seconds" HorizontalAlignment="Left" Margin="0,10" Click="MeasurePerformance"
+               Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}"/>
+       <TextBlock x:Name="Measurements" TextWrapping="Wrap" LineHeight="23" AutomationProperties.LiveSetting="Polite"/>
+      </StackPanel>
+     </Expander>
     </StackPanel>
    </Border>
   </Grid>
  </ScrollViewer>
+ </Grid>
 </Window>

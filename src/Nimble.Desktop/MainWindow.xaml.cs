@@ -10,6 +10,62 @@ public partial class MainWindow : Window
     private readonly StartupPreview preview = new(new(true, true));
     private bool light;
     private bool advanced;
+    private readonly CancellationTokenSource lifetime = new();
+    private Baseline? first;
+    private Task<string>? scan;
+
+    protected override void OnClosed(EventArgs e)
+    {
+        lifetime.Cancel();
+        lifetime.Dispose();
+        base.OnClosed(e);
+    }
+
+    private async void ShowChecks(object sender, RoutedEventArgs e)
+    {
+        Report.Text = "Reading PC details…";
+        Report.BringIntoView();
+        scan ??= Task.Run(() => Hardware.Scan().Describe());
+        try
+        {
+            Report.Text = await scan.WaitAsync(TimeSpan.FromSeconds(12), lifetime.Token);
+        }
+        catch (OperationCanceledException) { return; }
+        catch (TimeoutException)
+        {
+            Report.Text = "Windows is taking longer than expected. Reopen this section to check again.";
+        }
+        catch (Exception)
+        {
+            Report.Text = "PC checks unavailable. System changes stay blocked.";
+        }
+        Report.BringIntoView();
+    }
+
+    private async void MeasurePerformance(object sender, RoutedEventArgs e)
+    {
+        MeasureButton.IsEnabled = false;
+        var original = first == null ? "" : $"First   ·   {first.Summary}\n";
+        Measurements.Text = original + "Measuring…";
+        Measurements.BringIntoView();
+        try
+        {
+            var result = await Performance.MeasureAsync(lifetime.Token);
+            if (result == null)
+                Measurements.Text = original + "No reliable sample available.";
+            else if (first == null)
+            {
+                first = result;
+                Measurements.Text = $"First   ·   {first.Summary}";
+                MeasureButton.Content = "Measure again";
+            }
+            else
+                Measurements.Text = original + $"Latest   ·   {result.Summary}\nBackground activity can change these numbers.";
+            Measurements.BringIntoView();
+        }
+        catch (OperationCanceledException) { }
+        finally { MeasureButton.IsEnabled = true; }
+    }
 
     public MainWindow()
     {
@@ -26,6 +82,7 @@ public partial class MainWindow : Window
 
     private void ApplyTheme()
     {
+        Pattern.Opacity = SystemParameters.HighContrast ? 0 : light ? 0.065 : 0.055;
         void Set(string key, string dark, string day, Brush contrast) =>
             Resources[key] = SystemParameters.HighContrast ? contrast :
                 new SolidColorBrush((Color)ColorConverter.ConvertFromString(light ? day : dark));
