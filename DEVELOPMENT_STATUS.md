@@ -21,3 +21,4 @@ Phase 2 readiness probes, managed and unknown cases, storage health and UI valid
 
 ## Main action design
 Replaced the rectangular preview action with a large raised mint button, press travel and keyboard focus ring. Preserved orange brand assets. Release build and check suite passed. Offscreen render confirms the full action and PC card fit at 830 x 810.
+Added a custom scalable NIMBLE-PC wordmark using theme-aware WPF paths. Release checks and light-theme inspection passed.

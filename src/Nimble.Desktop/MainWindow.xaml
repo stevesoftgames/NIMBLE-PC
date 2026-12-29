@@ -1,4 +1,4 @@
-<Window x:Class="Nimble.Desktop.MainWindow"
+﻿<Window x:Class="Nimble.Desktop.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="NIMBLE-PC by Stevesoft" Width="850" Height="850" MinWidth="530" MinHeight="440"
@@ -54,7 +54,27 @@
    <DockPanel>
     <Button DockPanel.Dock="Right" x:Name="Theme" Click="SwitchTheme"/>
     <StackPanel Orientation="Horizontal">
-     <TextBlock VerticalAlignment="Center" FontWeight="Bold" FontSize="21">NIMBLE-PC</TextBlock>
+     <Viewbox Width="169" VerticalAlignment="Center" AutomationProperties.Name="NIMBLE-PC">
+      <Canvas Width="221" Height="30">
+       <Canvas.RenderTransform>
+        <SkewTransform AngleX="-12" CenterY="30"/>
+       </Canvas.RenderTransform>
+       <Path Fill="{DynamicResource Ink}" Data="
+         M0,30 V0 H7 L18,17 V0 H25 V30 H18 L7,13 V30 Z
+         M29,0 H36 V30 H29 Z
+         M40,30 V0 H47 L55,13 L63,0 H70 V30 H63 V13 L55,25 L47,13 V30 Z
+         M74,0 H90 Q99,0 99,8 Q99,13 95,14 Q100,16 100,22 Q100,30 91,30 H74 Z
+         M81,6 V12 H89 Q92,12 92,9 Q92,6 89,6 Z
+         M81,18 V24 H90 Q93,24 93,21 Q93,18 90,18 Z
+         M104,0 H111 V23 H124 L121,30 H104 Z
+         M126,0 H148 L145,7 H133 V12 H145 L142,18 H133 V23 H148 L145,30 H126 Z"/>
+       <Path Fill="{DynamicResource Accent}" Data="
+         M150,12 H162 L159,18 H147 Z
+         M164,30 V0 H178 Q189,0 189,10 Q189,21 178,21 H171 V30 Z
+         M171,7 V14 H178 Q182,14 182,10.5 Q182,7 178,7 Z
+         M214,0 L211,7 H204 Q198,7 198,15 Q198,23 204,23 H214 L211,30 H203 Q191,30 191,15 Q191,0 203,0 Z"/>
+      </Canvas>
+     </Viewbox>
      <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource Muted}" Margin="9,0" FontSize="13">by</TextBlock>
      <Border Background="#101319" CornerRadius="9">
       <Image x:Name="Logo" Width="115" AutomationProperties.Name="Stevesoft" RenderOptions.BitmapScalingMode="HighQuality">
