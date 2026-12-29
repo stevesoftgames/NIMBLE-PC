@@ -6,6 +6,17 @@ public sealed class StartupPreview(SampleApps initial)
 {
     private sealed class MemoryStore(SampleApps apps) : ISimulationStore
     {
+        private readonly SemaphoreSlim gate = new(1, 1);
+        private sealed class Lease(SemaphoreSlim gate) : IDisposable
+        {
+            public void Dispose() => gate.Release();
+        }
+
+        public IDisposable Acquire()
+        {
+            if (!gate.Wait(0)) throw new InvalidOperationException("Preview busy.");
+            return new Lease(gate);
+        }
         public SampleApps Current { get; private set; } = apps;
         private Journal? journal;
         public Journal? Load() => journal;

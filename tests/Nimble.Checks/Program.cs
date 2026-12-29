@@ -16,6 +16,11 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        if (args is ["--interrupt-apply"] or ["--interrupt-restore"])
+        {
+            RecoveryChecks.Interrupt(args[0] == "--interrupt-restore");
+            return;
+        }
         RecoveryChecks.Run();
         Check(Diagnostics.Combine(Signal.Absent, Signal.Present, Signal.Unknown) == Signal.Present, "managed");
         Check(Diagnostics.Combine(Signal.Absent, Signal.Unknown) == Signal.Unknown, "partial");

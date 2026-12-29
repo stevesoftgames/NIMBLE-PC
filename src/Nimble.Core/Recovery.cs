@@ -8,6 +8,7 @@ public record Journal(Stage Stage, Change[] Entries, DemoApp? RestoreOnly = null
 
 public interface ISimulationStore
 {
+    IDisposable Acquire();
     bool? Read(DemoApp app);
     void Write(DemoApp app, bool? value);
     Journal? Load();
@@ -36,12 +37,14 @@ public sealed class Recovery(ISimulationStore store)
         store.Save(next);
         var saved = Load();
         if (saved?.Stage != next?.Stage || saved?.RestoreOnly != next?.RestoreOnly ||
+            saved?.Attempted != next?.Attempted ||
             (next != null && !next.Entries.SequenceEqual(saved!.Entries)))
             throw new IOException("Could not verify the simulation backup.");
     }
 
     public void Apply(IReadOnlyDictionary<DemoApp, bool> plan, bool approved = false)
     {
+        using var lease = store.Acquire();
         if (Load() != null) throw new InvalidOperationException("Restore the existing preview first.");
         if (plan.Keys.Any(k => !Enum.IsDefined(k))) throw new ArgumentException("Unknown sample app.");
         var entries = plan.Select(p => new Change(p.Key, store.Read(p.Key), p.Value))
@@ -67,7 +70,7 @@ public sealed class Recovery(ISimulationStore store)
         }
         catch (Exception failure)
         {
-            try { Restore(); }
+            try { RestoreLocked(null); }
             catch (Exception rollback) { throw new AggregateException(failure, rollback); }
             throw;
         }
@@ -81,11 +84,18 @@ public sealed class Recovery(ISimulationStore store)
 
     public void Resume()
     {
+        using var lease = store.Acquire();
         var journal = Load();
-        if (journal is { Stage: Stage.Applying or Stage.Restoring }) Restore(journal.RestoreOnly);
+        if (journal is { Stage: Stage.Applying or Stage.Restoring }) RestoreLocked(journal.RestoreOnly);
     }
 
     public void Restore(DemoApp? only = null)
+    {
+        using var lease = store.Acquire();
+        RestoreLocked(only);
+    }
+
+    private void RestoreLocked(DemoApp? only)
     {
         var journal = Load();
         if (journal == null) return;

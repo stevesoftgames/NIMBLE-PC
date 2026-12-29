@@ -29,3 +29,8 @@ The preview uses the recovery engine for fictional Music and Chat startup prefer
 Preview.cmd --check and --render passed in Release with zero warnings or errors. The checks use a disposable fixture directory, flushed JSON files and a fresh store instance to simulate restarts. Verified consent for missing preferences, readback before changes, failed writes, reverse rollback, unattempted items, full and individual restore, conflicts, retry and invalid journals. Existing 16 selection cases and WPF checks passed.
 
 Next work is Phase 3 hardening. Test actual child process termination in an isolated fixture, enforce journal schema and access restrictions, and validate concurrent updates before any real adapters. Phase 4 begins with a read-only startup inventory. No production recovery, installer or publication yet.
+
+## Phase 3 complete for simulated settings
+Preview.cmd --check passed in Release. Each apply, resume or undo owns an exclusive lease. The test store uses a private current-user Windows ACL, exclusive file handle, flushed replacements and versioned JSON with strict field checks, bounded reads and a SHA-256 corruption check. Invalid data blocks recovery and stays intact. Readback now verifies the attempted write count.
+
+Separate child processes exit after a sample write during apply and individual undo. A new process context reopens the fixtures and repeats recovery. Tests cover access rules, competing handles, truncation, invalid journals and existing rollback cases. No durable data from real apps is stored. The digest does not authenticate a malicious writer. Physical power loss, live provider races and Windows changes remain outside this simulation. Future live adapters need separate VM validation.
