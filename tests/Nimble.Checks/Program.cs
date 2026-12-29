@@ -65,10 +65,10 @@ internal static class Program
         {
             var root = (Grid)window.Content;
             root.Background = window.Background;
-            root.Measure(new Size(830, 650));
-            root.Arrange(new Rect(0, 0, 830, 650));
+            root.Measure(new Size(830, 810));
+            root.Arrange(new Rect(0, 0, 830, 810));
             root.UpdateLayout();
-            var bitmap = new RenderTargetBitmap(830, 650, 96, 96, PixelFormats.Pbgra32);
+            var bitmap = new RenderTargetBitmap(830, 810, 96, 96, PixelFormats.Pbgra32);
             bitmap.Render(root);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(bitmap));
