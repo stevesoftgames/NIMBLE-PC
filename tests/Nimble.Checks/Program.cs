@@ -16,6 +16,7 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        RecoveryChecks.Run();
         Check(Diagnostics.Combine(Signal.Absent, Signal.Present, Signal.Unknown) == Signal.Present, "managed");
         Check(Diagnostics.Combine(Signal.Absent, Signal.Unknown) == Signal.Unknown, "partial");
         Check(Diagnostics.Combine(Signal.Absent, Signal.Absent) == Signal.Absent, "absent");
@@ -99,6 +100,13 @@ internal static class Program
         Check(Find<TextBlock>("Result").Text.EndsWith("Music."), "advanced selection");
         Click("Undo");
         Check(ButtonFor("Optimize").IsEnabled, "undo");
+        Find<CheckBox>("Chat").IsChecked = true;
+        Click("Optimize");
+        Click("UndoMusic");
+        Check(ButtonFor("UndoMusic").Visibility == Visibility.Collapsed &&
+            ButtonFor("UndoChat").Visibility == Visibility.Visible && ButtonFor("Undo").IsEnabled, "single restore");
+        Click("UndoChat");
+        Check(ButtonFor("Optimize").IsEnabled && !ButtonFor("Undo").IsEnabled, "last restore");
         if (args.Contains("--probe"))
         {
             SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());

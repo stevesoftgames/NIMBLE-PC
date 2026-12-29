@@ -133,14 +133,18 @@ public partial class MainWindow : Window
 
     private void Restore(object sender, RoutedEventArgs e)
     {
-        preview.Undo();
-        SetPending(false);
-        Inform("Preview undone. Both sample apps can start again.");
+        preview.Undo(sender == UndoMusic ? DemoApp.Music : sender == UndoChat ? DemoApp.Chat : null);
+        SetPending(preview.CanUndo);
+        if (preview.CanUndo)
+            Inform($"Still closed at startup in this preview — {(preview.Current.Music ? "Chat" : "Music")}.");
+        else Inform("Preview undone. Both sample apps can start again.");
     }
 
     private void SetPending(bool pending)
     {
         Undo.IsEnabled = pending;
+        UndoMusic.Visibility = advanced && preview.CanRestore(DemoApp.Music) ? Visibility.Visible : Visibility.Collapsed;
+        UndoChat.Visibility = advanced && preview.CanRestore(DemoApp.Chat) ? Visibility.Visible : Visibility.Collapsed;
         Optimize.IsEnabled = Simple.IsEnabled = Advanced.IsEnabled = Options.IsEnabled = !pending;
     }
 }

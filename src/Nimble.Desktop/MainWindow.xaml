@@ -143,7 +143,11 @@
     </Button>
     <TextBlock x:Name="Result" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
                Foreground="{DynamicResource Muted}" Text="Preview keeping Music and Chat closed at startup."/>
-    <Button x:Name="Undo" Margin="0,12,0,0" Content="Undo preview" Click="Restore" HorizontalAlignment="Center" IsEnabled="False"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+     <Button x:Name="Undo" Content="Undo preview" Click="Restore" IsEnabled="False"/>
+     <Button x:Name="UndoMusic" Margin="6,0,0,0" Content="Undo Music" Click="Restore" Visibility="Collapsed"/>
+     <Button x:Name="UndoChat" Margin="6,0,0,0" Content="Undo Chat" Click="Restore" Visibility="Collapsed"/>
+    </StackPanel>
    </StackPanel>
    <Border Grid.Row="2" CornerRadius="16" Padding="22,16" Background="{DynamicResource Panel}">
     <StackPanel>
